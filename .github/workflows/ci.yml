@@ -102,6 +102,9 @@ jobs:
       - name: Generate Icon Packs
         run: dart run flutter_iconpicker:generate_packs --packs fontAwesomeIcons
 
+      - name: Setup Rive Native for iOS
+        run: dart run rive_native:setup --platform ios
+
       - name: Build Unsigned iOS App
         run: flutter build ios --release --no-codesign --no-tree-shake-icons
 
