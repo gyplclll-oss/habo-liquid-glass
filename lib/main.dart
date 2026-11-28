@@ -328,7 +328,11 @@ class _HaboState extends State<Habo> with WidgetsBindingObserver {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
                     _habitManager.setWidgetContext(context);
                   });
-                  return BiometricAuthWrapper(child: child!);
+                  return Scaffold(
+                    backgroundColor: Colors.transparent,
+                    resizeToAvoidBottomInset: false,
+                    body: BiometricAuthWrapper(child: child!),
+                  );
                 },
               );
             },
