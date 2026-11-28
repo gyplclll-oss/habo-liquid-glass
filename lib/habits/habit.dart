@@ -286,6 +286,21 @@ class HabitState extends State<Habit> {
     }
   }
 
+  Color _dayCellColor(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return dark ? const Color(0xFF2C2C2E) : const Color(0xFFF2F4F2);
+  }
+
+  Color _dayCellMutedColor(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return dark ? const Color(0xFF232325) : const Color(0xFFF7F8F7);
+  }
+
+  Color _todayCellColor(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return HaboColors.primary.withValues(alpha: dark ? 0.22 : 0.14);
+  }
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -333,7 +348,7 @@ class HabitState extends State<Habit> {
                     parent: this,
                     id: widget.habitData.id!,
                     date: date,
-                    color: Theme.of(context).colorScheme.primaryContainer,
+                    color: _dayCellColor(context),
                     event: widget.habitData.events[transformDate(date)],
                   );
                 },
@@ -343,14 +358,14 @@ class HabitState extends State<Habit> {
                     parent: this,
                     id: widget.habitData.id!,
                     date: date,
-                    color: Theme.of(context).colorScheme.primaryContainer,
+                    color: _todayCellColor(context),
                     event: widget.habitData.events[transformDate(date)],
                   );
                 },
                 disabledBuilder: (context, date, _) {
                   return OneDay(
                     date: date,
-                    color: Theme.of(context).colorScheme.secondaryContainer,
+                    color: _dayCellMutedColor(context),
                     child: Text(
                       date.day.toString(),
                       style: TextStyle(
@@ -362,7 +377,7 @@ class HabitState extends State<Habit> {
                 outsideBuilder: (context, date, _) {
                   return OneDay(
                     date: date,
-                    color: Theme.of(context).colorScheme.secondaryContainer,
+                    color: _dayCellMutedColor(context),
                     child: Text(
                       date.day.toString(),
                       style: TextStyle(

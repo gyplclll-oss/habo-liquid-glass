@@ -18,7 +18,9 @@ class TextContainer extends StatelessWidget {
       height: 60,
       margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 20),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
+        color: Theme.of(context).brightness == Brightness.dark
+            ? Theme.of(context).colorScheme.primaryContainer
+            : const Color(0xFFF3F5F3),
         boxShadow: [
           BoxShadow(
             blurRadius: 4,

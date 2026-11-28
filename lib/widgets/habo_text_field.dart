@@ -36,7 +36,7 @@ class HaboTextField extends StatelessWidget {
           decoration: BoxDecoration(
             color: isDark
                 ? Theme.of(context).colorScheme.primaryContainer
-                : Colors.white,
+                : const Color(0xFFF3F5F3),
             borderRadius: BorderRadius.circular(15),
             boxShadow: [
               BoxShadow(

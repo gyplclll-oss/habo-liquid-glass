@@ -3,6 +3,7 @@ import 'package:habo/generated/l10n.dart';
 import 'package:habo/settings/settings_manager.dart';
 import 'package:habo/statistics/monthly_graph.dart';
 import 'package:habo/statistics/statistics.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:provider/provider.dart';
 
 class StatisticsCard extends StatelessWidget {
@@ -12,14 +13,10 @@ class StatisticsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      borderRadius: BorderRadius.circular(15.0),
-      color: Theme.of(context).colorScheme.primaryContainer,
-      shadowColor: Theme.of(context).shadowColor,
-      elevation: 2,
-      child: Container(
-        padding: const EdgeInsets.all(15.0),
-        child: Column(
+    return GlassContainer.card(
+      surfaceStyle: GlassSurfaceStyle.solid,
+      padding: const EdgeInsets.all(15.0),
+      child: Column(
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -164,7 +161,6 @@ class StatisticsCard extends StatelessWidget {
             MonthlyGraph(data: data),
           ],
         ),
-      ),
-    );
+      );
   }
 }

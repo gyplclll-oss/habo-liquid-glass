@@ -4,6 +4,8 @@ import 'package:habo/settings/settings_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:habo/generated/l10n.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class ServerConfigScreen extends StatefulWidget {
   const ServerConfigScreen({super.key});
@@ -153,8 +155,17 @@ class _ServerConfigScreenState extends State<ServerConfigScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(S.of(context).serverConfiguration)),
+    return GlassScaffold(
+      background: const HaboGlassBackground(),
+      appBar: GlassAppBar(
+        title: Text(S.of(context).serverConfiguration),
+        leading: GlassIconButton(
+          size: 38,
+          iconSize: 20,
+          icon: const Icon(Icons.arrow_back_ios_new),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(

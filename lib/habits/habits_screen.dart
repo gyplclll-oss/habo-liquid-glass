@@ -10,6 +10,8 @@ import 'package:habo/habits/habits_manager.dart';
 import 'package:habo/settings/settings_manager.dart';
 import 'package:habo/navigation/navigation.dart';
 import 'package:habo/widgets/sync_status_indicator.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class HabitsScreen extends StatefulWidget {
   static MaterialPage page() {
@@ -45,49 +47,78 @@ class _HabitsScreenState extends State<HabitsScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(S.of(context).archivedHabits),
-          content: SizedBox(
-            width: double.maxFinite,
-            height: 300,
-            child: archivedHabits.isEmpty
-                ? Center(
-                    child: Text(
-                      S.of(context).noArchivedHabits,
-                      style: const TextStyle(fontSize: 16, color: Colors.grey),
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+          child: GlassContainer.card(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+            child: SizedBox(
+              width: double.maxFinite,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    S.of(context).archivedHabits,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
                     ),
-                  )
-                : ListView.builder(
-                    itemCount: archivedHabits.length,
-                    itemBuilder: (context, index) {
-                      final habit = archivedHabits[index];
-                      return ListTile(
-                        title: Text(habit.habitData.title),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.unarchive),
-                          onPressed: () {
-                            habitsManager.unarchiveHabit(habit.habitData.id!);
-                            Navigator.of(context).pop();
-                          },
-                          tooltip: S.of(context).unarchiveHabit,
-                        ),
-                        onTap: () {
-                          Navigator.of(context).pop();
-                          Provider.of<AppStateManager>(
-                            context,
-                            listen: false,
-                          ).goEditHabit(habit.habitData);
-                        },
-                      );
-                    },
                   ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(S.of(context).close),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    height: 300,
+                    child: archivedHabits.isEmpty
+                        ? Center(
+                            child: Text(
+                              S.of(context).noArchivedHabits,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          )
+                        : ListView.builder(
+                            itemCount: archivedHabits.length,
+                            itemBuilder: (context, index) {
+                              final habit = archivedHabits[index];
+                              return ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                title: Text(habit.habitData.title),
+                                trailing: GlassIconButton(
+                                  size: 36,
+                                  iconSize: 20,
+                                  icon: const Icon(Icons.unarchive),
+                                  onPressed: () {
+                                    habitsManager.unarchiveHabit(
+                                      habit.habitData.id!,
+                                    );
+                                    Navigator.of(context).pop();
+                                  },
+                                ),
+                                onTap: () {
+                                  Navigator.of(context).pop();
+                                  Provider.of<AppStateManager>(
+                                    context,
+                                    listen: false,
+                                  ).goEditHabit(habit.habitData);
+                                },
+                              );
+                            },
+                          ),
+                  ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text(S.of(context).close),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ],
+          ),
         );
       },
     );
@@ -97,22 +128,24 @@ class _HabitsScreenState extends State<HabitsScreen> {
   Widget build(BuildContext context) {
     return Consumer<AppStateManager>(
       builder: (context, appStateManager, child) {
-        return Scaffold(
-          appBar: AppBar(
+        final iconColor = Theme.of(context).colorScheme.onSurfaceVariant;
+        return GlassScaffold(
+          background: const HaboGlassBackground(),
+          appBar: GlassAppBar(
             title: const Text(
               'Habo',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
-            backgroundColor: Colors.transparent,
             actions: <Widget>[
               const SyncStatusIndicator(),
-              IconButton(
+              GlassIconButton(
+                size: 38,
+                iconSize: 20,
                 icon: Icon(
                   Icons.archive,
                   semanticLabel: S.of(context).archivedHabits,
+                  color: iconColor,
                 ),
-                color: Colors.grey[400],
-                tooltip: S.of(context).viewArchivedHabits,
                 onPressed: () {
                   Provider.of<HabitsManager>(
                     context,
@@ -121,13 +154,14 @@ class _HabitsScreenState extends State<HabitsScreen> {
                   _showArchivedHabitsDialog(context);
                 },
               ),
-              IconButton(
+              GlassIconButton(
+                size: 38,
+                iconSize: 20,
                 icon: Icon(
                   Icons.bar_chart,
                   semanticLabel: S.of(context).statistics,
+                  color: iconColor,
                 ),
-                color: Colors.grey[400],
-                tooltip: S.of(context).statistics,
                 onPressed: () {
                   Provider.of<HabitsManager>(
                     context,
@@ -139,13 +173,14 @@ class _HabitsScreenState extends State<HabitsScreen> {
                   ).goStatistics(true);
                 },
               ),
-              IconButton(
+              GlassIconButton(
+                size: 38,
+                iconSize: 20,
                 icon: Icon(
                   Icons.settings,
                   semanticLabel: S.of(context).settings,
+                  color: iconColor,
                 ),
-                color: Colors.grey[400],
-                tooltip: S.of(context).settings,
                 onPressed: () {
                   Provider.of<AppStateManager>(
                     context,
@@ -160,21 +195,33 @@ class _HabitsScreenState extends State<HabitsScreen> {
             ],
           ),
           body: const CalendarColumn(),
-          floatingActionButton: FloatingActionButton(
-            onPressed: () {
-              Provider.of<AppStateManager>(
-                context,
-                listen: false,
-              ).goCreateHabit(true);
-              Provider.of<HabitsManager>(context, listen: false).hideSnackBar();
-            },
-            child: Icon(
-              Icons.add,
-              color: Colors.white,
-              semanticLabel: S.of(context).add,
-              size: 35.0,
+          bodyOverlays: [
+            Positioned(
+              right: 20,
+              bottom: MediaQuery.paddingOf(context).bottom + 24,
+              child: GlassButton(
+                onTap: () {
+                  Provider.of<AppStateManager>(
+                    context,
+                    listen: false,
+                  ).goCreateHabit(true);
+                  Provider.of<HabitsManager>(
+                    context,
+                    listen: false,
+                  ).hideSnackBar();
+                },
+                icon: Icon(
+                  Icons.add,
+                  color: HaboColors.primary,
+                  semanticLabel: S.of(context).add,
+                  size: 32,
+                ),
+                width: 62,
+                height: 62,
+                iconSize: 32,
+              ),
             ),
-          ),
+          ],
         );
       },
     );

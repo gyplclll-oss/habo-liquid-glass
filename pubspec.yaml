@@ -58,6 +58,7 @@ dependencies:
   google_sign_in: ^6.3.0
   crypto: ^3.0.7
   flutter_dotenv: ^6.0.0
+  liquid_glass_widgets: ^1.22.0
 
 dev_dependencies:
   flutter_test:

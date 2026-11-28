@@ -28,6 +28,7 @@ import 'package:habo/screens/reset_password_screen.dart';
 import 'package:habo/env_config.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 void main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -94,7 +95,14 @@ void main() async {
     windowManager.setMaximumSize(Size.infinite);
   }
   addLicenses();
-  runApp(const Habo());
+  await LiquidGlassWidgets.initialize();
+  runApp(
+    LiquidGlassWidgets.wrap(
+      theme: const GlassThemeData.ios26(),
+      brightnessResolver: Theme.maybeBrightnessOf,
+      child: const Habo(),
+    ),
+  );
 }
 
 class Habo extends StatefulWidget {

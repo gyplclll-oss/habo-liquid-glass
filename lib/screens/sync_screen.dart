@@ -11,6 +11,8 @@ import 'package:habo/settings/settings_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:habo/generated/l10n.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class SyncScreen extends StatefulWidget {
   const SyncScreen({super.key});
@@ -126,15 +128,21 @@ class _SyncScreenState extends State<SyncScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
+    return GlassScaffold(
+      background: const HaboGlassBackground(),
+      appBar: GlassAppBar(
         title: Text(S.of(context).syncTitle),
-        elevation: 0,
-        backgroundColor: Colors.transparent,
+        leading: GlassIconButton(
+          size: 38,
+          iconSize: 20,
+          icon: const Icon(Icons.arrow_back_ios_new),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         actions: [
-          IconButton(
+          GlassIconButton(
+            size: 38,
+            iconSize: 20,
             icon: const Icon(Icons.help_outline_rounded),
-            tooltip: 'About Sync',
             onPressed: () async {
               final settingsManager = Provider.of<SettingsManager>(
                 context,

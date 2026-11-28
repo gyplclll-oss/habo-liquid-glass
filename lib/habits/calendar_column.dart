@@ -7,6 +7,7 @@ import 'package:habo/habits/habits_manager.dart';
 import 'package:habo/model/category.dart';
 import 'package:habo/settings/settings_manager.dart';
 import 'package:habo/widgets/category_filter_row.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:provider/provider.dart';
 
 class CalendarColumn extends StatefulWidget {
@@ -59,8 +60,18 @@ class _CalendarColumnState extends State<CalendarColumn> {
                     padding: const EdgeInsets.fromLTRB(0, 0, 0, 120),
                     children: calendars
                         .map(
-                          (index) =>
-                              Container(key: ObjectKey(index), child: index),
+                          (index) => Padding(
+                            key: ObjectKey(index),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 4,
+                            ),
+                            child: GlassContainer.card(
+                              surfaceStyle: GlassSurfaceStyle.solid,
+                              padding: EdgeInsets.zero,
+                              child: index,
+                            ),
+                          ),
                         )
                         .toList(),
                     onReorder: (oldIndex, newIndex) {

@@ -79,3 +79,40 @@ jobs:
         with:
           name: unsigned-apks
           path: build/app/outputs/flutter-apk/*-release.apk
+
+  build-ios:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create reproducible .env from repo
+        run: |
+          test -f .env.rb || (echo ".env.rb is required for reproducible builds" && exit 1)
+          cp .env.rb .env
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.41.5"
+          channel: "stable"
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Generate Icon Packs
+        run: dart run flutter_iconpicker:generate_packs --packs fontAwesomeIcons
+
+      - name: Build Unsigned iOS App
+        run: flutter build ios --release --no-codesign --no-tree-shake-icons
+
+      - name: Package Unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -r Habo-LiquidGlass-unsigned.ipa Payload
+
+      - name: Upload Unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: Habo-LiquidGlass-unsigned.ipa

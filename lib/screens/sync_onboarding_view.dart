@@ -68,10 +68,8 @@ class _SyncOnboardingViewState extends State<SyncOnboardingView> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      body: SafeArea(
-        child: Column(
+    return SafeArea(
+      child: Column(
           children: [
             // Skip Button
             Align(
@@ -206,7 +204,6 @@ class _SyncOnboardingViewState extends State<SyncOnboardingView> {
             ),
           ],
         ),
-      ),
     );
   }
 }

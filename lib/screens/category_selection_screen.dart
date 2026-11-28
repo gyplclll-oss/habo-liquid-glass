@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_iconpicker/Models/configuration.dart';
+import 'package:habo/constants.dart';
 import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 import 'package:habo/generated/l10n.dart';
 import 'package:habo/model/category.dart';
 import 'package:habo/habits/habits_manager.dart';
 import 'package:habo/services/service_locator.dart';
 import 'package:provider/provider.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 /// Dedicated screen for selecting and managing categories
 /// Provides better UX than modal-in-modal approach
@@ -46,8 +49,17 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(S.of(context).selectCategories)),
+    return GlassScaffold(
+      background: const HaboGlassBackground(),
+      appBar: GlassAppBar(
+        title: Text(S.of(context).selectCategories),
+        leading: GlassIconButton(
+          size: 38,
+          iconSize: 20,
+          icon: const Icon(Icons.arrow_back_ios_new),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ),
       body: Consumer<HabitsManager>(
         builder: (context, habitsManager, child) {
           return Column(
@@ -165,15 +177,24 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
           );
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _saveAndReturn,
-        child: Icon(
-          Icons.save,
-          semanticLabel: S.of(context).save,
-          color: Colors.white,
-          size: 35.0,
+      bodyOverlays: [
+        Positioned(
+          right: 20,
+          bottom: MediaQuery.paddingOf(context).bottom + 20,
+          child: GlassButton(
+            onTap: _saveAndReturn,
+            icon: Icon(
+              Icons.save,
+              semanticLabel: S.of(context).save,
+              color: HaboColors.primary,
+              size: 32,
+            ),
+            width: 62,
+            height: 62,
+            iconSize: 32,
+          ),
         ),
-      ),
+      ],
     );
   }
 

@@ -15,7 +15,9 @@ import 'package:habo/notifications.dart';
 import 'package:habo/settings/color_icon.dart';
 import 'package:habo/settings/settings_manager.dart';
 import 'package:habo/services/biometric_auth_service.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
 import 'package:intl/intl.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
@@ -132,14 +134,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: CircularProgressIndicator(color: HaboColors.primary),
               );
             },
-            child: Scaffold(
-              appBar: AppBar(
+            child: GlassScaffold(
+              background: const HaboGlassBackground(),
+              appBar: GlassAppBar(
                 title: Text(S.of(context).settings),
-                backgroundColor: Colors.transparent,
-                iconTheme: Theme.of(context).iconTheme,
+                leading: GlassIconButton(
+                  size: 38,
+                  iconSize: 20,
+                  icon: const Icon(Icons.arrow_back_ios_new),
+                  onPressed: () {
+                    Provider.of<AppStateManager>(
+                      context,
+                      listen: false,
+                    ).goSettings(false);
+                  },
+                ),
               ),
               body: SingleChildScrollView(
-                child: Center(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
+                child: GlassContainer.card(
+                  surfaceStyle: GlassSurfaceStyle.solid,
+                  padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Column(
                     children: <Widget>[
                       ListTile(
@@ -217,7 +232,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       if (platformSupportsNotifications())
                         ListTile(
                           title: Text(S.of(context).notifications),
-                          trailing: Switch(
+                          trailing: Switch.adaptive(
                             value: Provider.of<SettingsManager>(
                               context,
                             ).getShowDailyNot,
@@ -281,7 +296,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                         : null,
                                   ),
                                   Expanded(
-                                    child: Slider(
+                                    child: Slider.adaptive(
                                       value: volume,
                                       min: 0,
                                       max: 5,
@@ -325,7 +340,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               .of(context)
                               .biometricLockDescription(_authDescription),
                         ),
-                        trailing: Switch(
+                        trailing: Switch.adaptive(
                           value: Provider.of<SettingsManager>(
                             context,
                           ).getBiometricLock,
@@ -386,7 +401,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ListTile(
                         title: Text(S.of(context).oneTapCheck),
                         subtitle: Text(S.of(context).tapCheckLongPressMenu),
-                        trailing: Switch(
+                        trailing: Switch.adaptive(
                           value: Provider.of<SettingsManager>(
                             context,
                           ).getOneTapCheck,
@@ -400,7 +415,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       ListTile(
                         title: Text(S.of(context).showMonthName),
-                        trailing: Switch(
+                        trailing: Switch.adaptive(
                           value: Provider.of<SettingsManager>(
                             context,
                           ).getShowMonthName,
@@ -414,7 +429,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       ListTile(
                         title: Text(S.of(context).showCategories),
-                        trailing: Switch(
+                        trailing: Switch.adaptive(
                           value: Provider.of<SettingsManager>(
                             context,
                           ).getShowCategories,

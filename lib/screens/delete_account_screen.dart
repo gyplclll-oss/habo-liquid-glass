@@ -5,6 +5,8 @@ import 'package:habo/widgets/password_change_widgets.dart';
 import 'package:habo/widgets/primary_button.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:habo/generated/l10n.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class DeleteAccountScreen extends StatefulWidget {
   const DeleteAccountScreen({super.key});
@@ -130,11 +132,16 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Scaffold(
-      appBar: AppBar(
+    return GlassScaffold(
+      background: const HaboGlassBackground(),
+      appBar: GlassAppBar(
         title: Text(S.of(context).deleteAccountTitle),
-        elevation: 0,
-        backgroundColor: Colors.transparent,
+        leading: GlassIconButton(
+          size: 38,
+          iconSize: 20,
+          icon: const Icon(Icons.arrow_back_ios_new),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
       ),
       body: Theme(
         data: Theme.of(context).copyWith(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:habo/generated/l10n.dart';
 import 'package:habo/settings/settings_manager.dart';
 import 'package:habo/statistics/statistics.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:provider/provider.dart';
 
 class OverallStatisticsCard extends StatelessWidget {
@@ -18,8 +19,10 @@ class OverallStatisticsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
-      child: Center(
+      padding: const EdgeInsets.fromLTRB(12.0, 16.0, 12.0, 0.0),
+      child: GlassContainer.card(
+        surfaceStyle: GlassSurfaceStyle.solid,
+        padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
             const SizedBox(height: 12),

@@ -8,6 +8,8 @@ import 'package:habo/statistics/overall_statistics_card.dart';
 import 'package:habo/statistics/statistics.dart';
 import 'package:habo/statistics/statistics_card.dart';
 import 'package:habo/navigation/app_state_manager.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:provider/provider.dart';
 
 class StatisticsScreen extends StatefulWidget {
@@ -37,11 +39,21 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           listen: false,
         ).goStatistics(false);
       },
-      child: Scaffold(
-        appBar: AppBar(
+      child: GlassScaffold(
+        background: const HaboGlassBackground(),
+        appBar: GlassAppBar(
           title: Text(S.of(context).statistics),
-          backgroundColor: Colors.transparent,
-          iconTheme: Theme.of(context).iconTheme,
+          leading: GlassIconButton(
+            size: 38,
+            iconSize: 20,
+            icon: const Icon(Icons.arrow_back_ios_new),
+            onPressed: () {
+              Provider.of<AppStateManager>(
+                context,
+                listen: false,
+              ).goStatistics(false);
+            },
+          ),
         ),
         body: FutureBuilder(
           future: Provider.of<HabitsManager>(context).getFutureStatsData(),

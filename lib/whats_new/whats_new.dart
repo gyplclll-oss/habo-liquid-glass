@@ -5,6 +5,8 @@ import 'package:habo/settings/settings_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:habo/widgets/primary_button.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class WhatsNew extends StatefulWidget {
   const WhatsNew({super.key});
@@ -43,8 +45,8 @@ class _WhatsNewState extends State<WhatsNew> {
       listen: false,
     ).getCurrentAppVersion;
 
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
+    return GlassScaffold(
+      background: const HaboGlassBackground(),
       body: SafeArea(
         child: Column(
           children: [
@@ -55,8 +57,8 @@ class _WhatsNewState extends State<WhatsNew> {
                   horizontal: 16.0,
                   vertical: 8.0,
                 ),
-                child: TextButton(
-                  onPressed: _completeOnboarding,
+                child: GlassButton.custom(
+                  onTap: _completeOnboarding,
                   child: Text(
                     S.of(context).skip,
                     style: TextStyle(

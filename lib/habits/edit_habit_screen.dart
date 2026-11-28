@@ -10,8 +10,10 @@ import 'package:habo/navigation/routes.dart';
 import 'package:habo/notifications.dart';
 import 'package:habo/settings/settings_manager.dart';
 import 'package:habo/widgets/text_container.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
 import 'package:habo/screens/category_selection_screen.dart';
 import 'package:intl/intl.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:provider/provider.dart';
 
 class EditHabitScreen extends StatefulWidget {
@@ -195,28 +197,42 @@ class _EditHabitScreenState extends State<EditHabitScreen> {
           appStateManager.goCreateHabit(false);
         }
       },
-      child: Scaffold(
-        appBar: AppBar(
+      child: GlassScaffold(
+        background: const HaboGlassBackground(),
+        appBar: GlassAppBar(
           title: Text(
             (widget.habitData != null)
                 ? S.of(context).editHabit
                 : S.of(context).createHabit,
           ),
-          backgroundColor: Colors.transparent,
-          iconTheme: Theme.of(context).iconTheme,
+          leading: GlassIconButton(
+            size: 38,
+            iconSize: 20,
+            icon: const Icon(Icons.arrow_back_ios_new),
+            onPressed: () {
+              final appStateManager = Provider.of<AppStateManager>(
+                context,
+                listen: false,
+              );
+              if (widget.habitData != null) {
+                appStateManager.goEditHabit(null);
+              } else {
+                appStateManager.goCreateHabit(false);
+              }
+            },
+          ),
           actions: <Widget>[
             if (widget.habitData != null)
-              IconButton(
+              GlassIconButton(
+                size: 38,
+                iconSize: 20,
+                iconColor: Colors.orange,
                 icon: Icon(
                   widget.habitData!.archived ? Icons.unarchive : Icons.archive,
                   semanticLabel: widget.habitData!.archived
                       ? S.of(context).unarchive
                       : S.of(context).archive,
                 ),
-                color: Colors.orange,
-                tooltip: widget.habitData!.archived
-                    ? S.of(context).unarchiveHabit
-                    : S.of(context).archiveHabit,
                 onPressed: () {
                   final appStateManager = Provider.of<AppStateManager>(
                     context,
@@ -237,10 +253,11 @@ class _EditHabitScreenState extends State<EditHabitScreen> {
                 },
               ),
             if (widget.habitData != null)
-              IconButton(
+              GlassIconButton(
+                size: 38,
+                iconSize: 20,
+                iconColor: HaboColors.red,
                 icon: Icon(Icons.delete, semanticLabel: S.of(context).delete),
-                color: HaboColors.red,
-                tooltip: S.of(context).delete,
                 onPressed: () {
                   if (widget.habitData != null) {
                     Provider.of<HabitsManager>(
@@ -256,7 +273,11 @@ class _EditHabitScreenState extends State<EditHabitScreen> {
               ),
           ],
         ),
-        floatingActionButton: Builder(
+        bodyOverlays: [
+          Positioned(
+            right: 16,
+            bottom: MediaQuery.paddingOf(context).bottom + 16,
+            child: Builder(
           builder: (BuildContext context) {
             return FloatingActionButton(
               onPressed: () {
@@ -345,11 +366,16 @@ class _EditHabitScreenState extends State<EditHabitScreen> {
               ),
             );
           },
-        ),
+            ),
+          ),
+        ],
         body: Builder(
           builder: (BuildContext context) {
             return SingleChildScrollView(
-              child: Center(
+              child: GlassContainer.card(
+                surfaceStyle: GlassSurfaceStyle.solid,
+                margin: const EdgeInsets.fromLTRB(12, 8, 12, 32),
+                padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Column(
                   children: <Widget>[
                     TextContainer(

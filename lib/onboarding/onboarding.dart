@@ -5,6 +5,8 @@ import 'package:habo/generated/l10n.dart';
 import 'package:habo/settings/settings_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:habo/widgets/primary_button.dart';
+import 'package:habo/widgets/habo_glass_background.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
@@ -90,12 +92,9 @@ class _OnboardingState extends State<Onboarding> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
-            Container(
+            GlassContainer.card(
+              surfaceStyle: GlassSurfaceStyle.solid,
               padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: isDark ? Colors.grey[900] : Colors.grey[100],
-                borderRadius: BorderRadius.circular(20),
-              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -115,12 +114,9 @@ class _OnboardingState extends State<Onboarding> {
         title: S.of(context).logYourDays,
         imagePath: 'assets/images/onboard/2.svg',
         imageSemantics: S.of(context).emptyList,
-        bodyWidget: Container(
+        bodyWidget: GlassContainer.card(
+          surfaceStyle: GlassSurfaceStyle.solid,
           padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: isDark ? Colors.grey[900] : Colors.grey[100],
-            borderRadius: BorderRadius.circular(20),
-          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -179,8 +175,8 @@ class _OnboardingState extends State<Onboarding> {
       ),
     ];
 
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
+    return GlassScaffold(
+      background: const HaboGlassBackground(),
       body: SafeArea(
         child: Column(
           children: [
@@ -191,8 +187,8 @@ class _OnboardingState extends State<Onboarding> {
                   horizontal: 16.0,
                   vertical: 8.0,
                 ),
-                child: TextButton(
-                  onPressed: _completeOnboarding,
+                child: GlassButton.custom(
+                  onTap: _completeOnboarding,
                   child: Text(
                     S.of(context).skip,
                     style: TextStyle(
