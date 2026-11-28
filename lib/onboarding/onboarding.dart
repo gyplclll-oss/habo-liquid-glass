@@ -176,6 +176,7 @@ class _OnboardingState extends State<Onboarding> {
     ];
 
     return GlassScaffold(
+      extendBody: false,
       background: const HaboGlassBackground(),
       body: SafeArea(
         child: Column(

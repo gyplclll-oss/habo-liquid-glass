@@ -133,6 +133,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return GlassScaffold(
+      extendBody: false,
       background: const HaboGlassBackground(),
       appBar: GlassAppBar(
         title: Text(S.of(context).deleteAccountTitle),

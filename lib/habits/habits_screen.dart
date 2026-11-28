@@ -130,6 +130,7 @@ class _HabitsScreenState extends State<HabitsScreen> {
       builder: (context, appStateManager, child) {
         final iconColor = Theme.of(context).colorScheme.onSurfaceVariant;
         return GlassScaffold(
+          extendBody: false,
           background: const HaboGlassBackground(),
           appBar: GlassAppBar(
             title: const Text(

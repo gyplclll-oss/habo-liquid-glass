@@ -198,6 +198,7 @@ class _EditHabitScreenState extends State<EditHabitScreen> {
         }
       },
       child: GlassScaffold(
+        extendBody: false,
         background: const HaboGlassBackground(),
         appBar: GlassAppBar(
           title: Text(

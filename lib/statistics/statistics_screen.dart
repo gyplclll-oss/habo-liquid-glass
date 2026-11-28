@@ -40,6 +40,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
         ).goStatistics(false);
       },
       child: GlassScaffold(
+        extendBody: false,
         background: const HaboGlassBackground(),
         appBar: GlassAppBar(
           title: Text(S.of(context).statistics),

@@ -163,6 +163,7 @@ class _ChangeAccountPasswordScreenState
   @override
   Widget build(BuildContext context) {
     return GlassScaffold(
+      extendBody: false,
       background: const HaboGlassBackground(),
       appBar: GlassAppBar(
         title: Text(S.of(context).changeAccountPassword),

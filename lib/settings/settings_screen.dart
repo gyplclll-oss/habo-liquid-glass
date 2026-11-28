@@ -135,6 +135,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               );
             },
             child: GlassScaffold(
+              extendBody: false,
               background: const HaboGlassBackground(),
               appBar: GlassAppBar(
                 title: Text(S.of(context).settings),

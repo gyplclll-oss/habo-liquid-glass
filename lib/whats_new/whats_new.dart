@@ -46,6 +46,7 @@ class _WhatsNewState extends State<WhatsNew> {
     ).getCurrentAppVersion;
 
     return GlassScaffold(
+      extendBody: false,
       background: const HaboGlassBackground(),
       body: SafeArea(
         child: Column(
